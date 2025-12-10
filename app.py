@@ -16,6 +16,18 @@ from flask import Flask, jsonify, render_template, request
 
 load_dotenv()
 
+# This restores the hidden files from Render's Environment Variables
+def restore_file_from_env(env_var, file_name):
+    content = os.getenv(env_var)
+    if content:
+        with open(file_name, 'w') as f:
+            f.write(content)
+            print(f"Restored {file_name} from environment variable.")
+
+# Restore the keys before the app tries to use them
+restore_file_from_env('GOOGLE_CREDENTIALS_JSON', 'credentials.json')
+restore_file_from_env('GOOGLE_TOKEN_JSON', 'token.json')
+
 # --- AI Setup ---
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 if not GEMINI_API_KEY:
